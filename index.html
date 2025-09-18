@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>🏨 Booking</h1>
+            <div class="header-controls">
+                <button id="themeToggle" class="theme-toggle" title="Toggle Dark Mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="dashboardBtn" class="nav-btn active">Dashboard</button>
+                <button id="roomsBtn" class="nav-btn">Rooms</button>
+                <button id="calendarBtn" class="nav-btn">Calendar</button>
+                <button id="bookingsBtn" class="nav-btn">Bookings</button>
+                <button id="historyBtn" class="nav-btn">History</button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="section active">
+                <div class="section-header">
+                    <h2>Dashboard Overview</h2>
+                    <div class="dashboard-date">
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏨</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="totalRooms">0</div>
+                            <div class="stat-label">Total Rooms</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🟢</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="occupiedRooms">0</div>
+                            <div class="stat-label">Occupied</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="occupancyRate">0%</div>
+                            <div class="stat-label">Occupancy</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="reservedRooms">0</div>
+                            <div class="stat-label">Reserved</div>
+                        </div>
+                    </div>
+                    
+
+                </div>
+                
+                <div class="dashboard-today">
+                    <div class="today-section">
+                        <h3>📅 Upcoming Arrivals</h3>
+                        <div id="upcomingArrivals" class="today-list"></div>
+                    </div>
+                    
+                    <div class="today-section">
+                        <h3>📝 Booking Reminders</h3>
+                        <div id="bookingReminders" class="today-list"></div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-alerts" id="dashboardAlerts"></div>
+            </section>
+
+            <!-- Rooms Management Section -->
+            <section id="roomsSection" class="section">
+                <div class="section-header">
+                    <h2>Room Management</h2>
+                    <button id="addRoomBtn" class="btn btn-primary">+ Add Room</button>
+                </div>
+                <div id="roomsList" class="rooms-grid"></div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section id="calendarSection" class="section">
+                <div class="section-header">
+                    <h2>Calendar View</h2>
+                    <div class="calendar-controls">
+                        <button id="prevMonth" class="btn">‹</button>
+                        <span id="currentMonth"></span>
+                        <button id="nextMonth" class="btn">›</button>
+                    </div>
+                </div>
+                <div class="dropdown-section">
+                    <button class="dropdown-toggle" onclick="app.toggleDropdown('roomFilter')">
+                        <span>🔍 Filter by Room</span>
+                        <span class="dropdown-arrow" id="roomFilterArrow">▼</span>
+                    </button>
+                    <div class="dropdown-content" id="roomFilterContent">
+                        <div class="filter-controls">
+                            <div id="roomCheckboxes" class="room-checkboxes"></div>
+                            <button id="clearFilter" class="btn btn-secondary">Clear All</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="dropdown-section">
+                    <button class="dropdown-toggle" onclick="app.toggleDropdown('roomLegend')">
+                        <span>🎨 Room Colors</span>
+                        <span class="dropdown-arrow" id="roomLegendArrow">▼</span>
+                    </button>
+                    <div class="dropdown-content" id="roomLegendContent">
+                        <div id="roomLegend" class="room-legend"></div>
+                    </div>
+                </div>
+                
+                <div class="dropdown-section">
+                    <button class="dropdown-toggle" onclick="app.toggleDropdown('availability')">
+                        <span>🔍 Check Availability</span>
+                        <span class="dropdown-arrow" id="availabilityArrow">▼</span>
+                    </button>
+                    <div class="dropdown-content" id="availabilityContent">
+                        <div class="availability-checker">
+                            <div class="date-range-inputs">
+                                <div class="form-group">
+                                    <label for="availabilityStart">Check-in Date:</label>
+                                    <input type="date" id="availabilityStart">
+                                </div>
+                                <div class="form-group">
+                                    <label for="availabilityEnd">Check-out Date:</label>
+                                    <input type="date" id="availabilityEnd">
+                                </div>
+                                <button class="btn btn-primary" onclick="app.checkAvailability()">Check Availability</button>
+                            </div>
+                            <div id="availabilityResults" class="availability-results"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="calendarContainer"></div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookingsSection" class="section">
+                <div class="section-header">
+                    <h2>Current Bookings</h2>
+                    <button id="addBookingBtn" class="btn btn-primary">+ New Booking</button>
+                </div>
+                <div id="bookingsList"></div>
+            </section>
+
+            <!-- History Section -->
+            <section id="historySection" class="section">
+                <div class="section-header">
+                    <h2>Booking History</h2>
+                </div>
+                <div id="historyList"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Room Modal -->
+    <div id="roomModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="roomModalTitle">Add Room</h3>
+            <form id="roomForm">
+                <input type="hidden" id="roomId">
+                <div class="form-group">
+                    <label for="roomNumber">Room Number:</label>
+                    <input type="text" id="roomNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="roomType">Room Type:</label>
+                    <select id="roomType" required>
+                        <option value="single">Single</option>
+                        <option value="double">Double</option>
+                        <option value="suite">Suite</option>
+                        <option value="family">Family</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="roomPrice">Price per Night (RON):</label>
+                    <input type="number" id="roomPrice" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="roomCapacity">Max Capacity:</label>
+                    <input type="number" id="roomCapacity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="roomColor">Room Color:</label>
+                    <select id="roomColor" required>
+                        <option value="#667eea">Blue</option>
+                        <option value="#28a745">Green</option>
+                        <option value="#dc3545">Red</option>
+                        <option value="#ffc107">Yellow</option>
+                        <option value="#6f42c1">Purple</option>
+                        <option value="#fd7e14">Orange</option>
+                        <option value="#20c997">Teal</option>
+                        <option value="#e83e8c">Pink</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="roomDescription">Description:</label>
+                    <textarea id="roomDescription" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Room</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('roomModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="bookingModalTitle">New Booking</h3>
+            <form id="bookingForm">
+                <input type="hidden" id="bookingId">
+                <div class="form-group">
+                    <label for="guestName">Guest Name:</label>
+                    <input type="text" id="guestName" required>
+                </div>
+                <div class="form-group">
+                    <label for="guestEmail">Email:</label>
+                    <input type="email" id="guestEmail">
+                </div>
+                <div class="form-group">
+                    <label for="guestPhone">Phone:</label>
+                    <input type="tel" id="guestPhone">
+                </div>
+                <div class="form-group">
+                    <label for="bookingRoom">Room:</label>
+                    <select id="bookingRoom" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="checkIn">Check-in Date:</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+                <div class="form-group">
+                    <label for="checkOut">Check-out Date:</label>
+                    <input type="date" id="checkOut" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Number of Guests:</label>
+                    <input type="number" id="guests" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="totalPrice">Total Price:</label>
+                    <input type="number" id="totalPrice" readonly>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Booking</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('bookingModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

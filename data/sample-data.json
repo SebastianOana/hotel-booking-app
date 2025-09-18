@@ -1,0 +1,43 @@
+{
+  "rooms": [
+    {
+      "id": "1",
+      "number": "101",
+      "type": "single",
+      "price": 80,
+      "capacity": 1,
+      "description": "Cozy single room with garden view"
+    },
+    {
+      "id": "2",
+      "number": "102",
+      "type": "double",
+      "price": 120,
+      "capacity": 2,
+      "description": "Comfortable double room with balcony"
+    },
+    {
+      "id": "3",
+      "number": "201",
+      "type": "suite",
+      "price": 200,
+      "capacity": 4,
+      "description": "Luxury suite with living area and city view"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "1",
+      "guestName": "John Smith",
+      "guestEmail": "john@example.com",
+      "guestPhone": "+1234567890",
+      "roomId": "1",
+      "checkIn": "2024-01-15",
+      "checkOut": "2024-01-18",
+      "guests": 1,
+      "totalPrice": 240,
+      "createdAt": "2024-01-10T10:00:00.000Z"
+    }
+  ],
+  "lastUpdated": "2024-01-10T10:00:00.000Z"
+}
